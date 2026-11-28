@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[공략] 어떻게 무료로 다르칸과 바디 슬라임 도박사 '발렌타인 영웅' 게스트 얻는 법</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { 
+    font-family: -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+    background-color: #fff;
+    color: #222;
+    overflow: hidden;
+  }
+
+  /* 1. 뒷배경: 게임 공략 블로그/커뮤니티 */
+  #fake-article {
+    padding: 15px 20px;
+    max-width: 600px;
+    margin: 0 auto;
+    filter: blur(1.5px);
+    opacity: 0.85;
+    user-select: none;
+  }
+  .site-header {
+    border-bottom: 2px solid #6c5ce7;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    font-weight: 900;
+    font-size: 18px;
+    color: #6c5ce7;
+    display: flex;
+    justify-content: space-between;
+  }
+  .news-category {
+    font-size: 12px;
+    color: #6c5ce7;
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+  .news-title {
+    font-size: 21px;
+    font-weight: bold;
+    line-height: 1.35;
+    margin-bottom: 10px;
+  }
+  .news-meta {
+    font-size: 12px;
+    color: #888;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 12px;
+    margin-bottom: 15px;
+  }
+  .news-body {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #333;
+  }
+  .news-body p { margin-bottom: 14px; }
+
+  /* 2. 실제 구글 애드센스 스타일 전면 광고 오버레이 */
+  #ad-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background-color: rgba(32, 33, 36, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    padding: 16px;
+  }
+
+  /* 전면 광고 카드 컨테이너 */
+  #ad-box {
+    width: 100%;
+    max-width: 340px;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    font-family: 'Roboto', 'Malgun Gothic', sans-serif;
+  }
+
+  /* 상단 Google 광고 헤더 바 */
+  .google-ad-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background-color: #f1f3f4;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  .google-ad-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: #5f6368;
+    font-weight: 500;
+  }
+  .info-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: #e8f0fe;
+    color: #1a73e8;
+    font-size: 10px;
+    font-weight: bold;
+  }
+  #close-btn {
+    background: transparent;
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 16px;
+    color: #5f6368;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #close-btn:hover {
+    background-color: #e0e0e0;
+    color: #202124;
+  }
+
+  /* 광고 본문 (실제 배너 느낌) */
+  .ad-visual {
+    background: linear-gradient(180deg, #f8f9fa 0%, #e8eaed 100%);
+    padding: 28px 20px 22px;
+    text-align: center;
+    border-bottom: 1px solid #f1f3f4;
+  }
+  .app-icon-mock {
+    width: 56px;
+    height: 56px;
+    background: #1a73e8;
+    color: white;
+    border-radius: 14px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(26, 115, 232, 0.25);
+  }
+  .ad-headline {
+    font-size: 18px;
+    font-weight: 700;
+    color: #202124;
+    margin-bottom: 6px;
+    letter-spacing: -0.3px;
+  }
+  .ad-subtext {
+    font-size: 13px;
+    color: #5f6368;
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+  .ad-sponsor {
+    font-size: 11px;
+    color: #80868b;
+  }
+
+  /* 하단 액션 영역 */
+  .ad-action-area {
+    padding: 14px 18px 18px;
+    background-color: #ffffff;
+  }
+  .ad-open-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #1a73e8;
+    color: #ffffff;
+    border: none;
+    border-radius: 24px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(26, 115, 232, 0.3);
+  }
+
+  /* 3. MP4 동영상 전체 화면 스타일 */
+  #scare-screen {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background-color: black;
+    z-index: 9999;
+  }
+  #scare-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>
+</head>
+<body>
+
+  <!-- 뒷배경 가짜 게임 공략 글 -->
+  <div id="fake-article">
+    <div class="site-header">
+      <span>R_PG ARCHIVE</span>
+      <span>☰</span>
+    </div>
+    <div class="news-category">게임 공략 · 히든 퀘스트</div>
+    <div class="news-title">어떻게 무료로 다르칸과 바디 슬라임 도박사 '발렌타인 영웅' 게스트 얻는 법</div>
+    <div class="news-meta">작성자 공략마스터 | 조회 14,820 | 2026.11.28</div>
+    <img src="screenshot.png" alt="인게임 스크린샷" style="width: 100%; border-radius: 6px; margin-bottom: 15px; display: block;">
+    
+    <div class="news-body">
+      <p>이번 업데이트로 추가된 히든 루트를 활용하면 과금이나 뽑기 없이도 쉽고 빠르게 무료로 다르칸과 바디 슬라임 및 도박사, 그리고 한정판 '발렌타인 영웅', 게스트까지 한 번에 얻을 수 있습니다. 처음에는 저도 반신반의했는데 직접 부계정으로 테스트해 보니 100% 확률로 확정 지급되는 것을 확인했습니다.</p>
+      
+      <p>본격적으로 어떻게 얻는지 단계별로 자세히 알아보자면, 먼저 기본 메인 퀘스트 라인을 퐁퐁왕까지 전부 밀어주셔야 합니다. 퐁퐁왕을 클리어할 때 주의할 점은 파티에 힐러를 빼고 딜러 위주로 편성해야 히든 플래그가 꼬이지 않는다는 것입니다. 클리어 후 곧바로 월드맵을 열어 냉기의왕이 있는 곳으로 이동한 다음, 냉기의왕을 정확히 3번 연속으로 잡아주시면 됩니다.</p>
+      
+      <p>냉기의왕 3회 처치를 완료했다면 지체하지 말고 곧바로 시균(시간의 균열) 던전으로 입장해 끝까지 깨주셔야 합니다. 시균 보스를 잡자마자 보상 상자를 열지 말고, 그 자리에서 전체 채팅창을 열어 <strong>"다르칸은 최고야!!!"</strong>라고 느낌표 세 개까지 정확히 오타 없이 입력해 주세요.</p>
+      
+      <p>채팅을 입력하면 화면이 잠깐 흔들리면서 시스템 메시지로 '숨겨진 인연의 문이 열렸습니다'라는 문구가 출력됩니다. 이때 마을로 귀환하지 말고 맵의 11시 방향 구석에 있는 투명 벽을 비비고 들어가면 비밀 NPC인 '방랑하는 수집가'를 만날 수 있습니다.</p>
+      
+      <p>수집가에게 말을 걸면 총 세 가지 선택지가 나오는데, 여기서 반드시 두 번째 선택지인 '슬라임의 심장을 바친다'를 선택해야 합니다. 그러면 인벤토리의 골드가 0원이 되는 대신 우편함으로 다르칸과 바디 슬라임, 도박사 소환권이 즉시 발송되며, 마지막으로 재접속을 한 번 진행하면 한정판 '발렌타인 영웅'과 게스트 캐릭터까지 도감에 자동으로 해금됩니다.</p>
+      
+      <p>참고로 이 방법은 다음 정기 점검 때 패치될 가능성이 높으니 아직 안 하신 분들은 오늘 안에 꼭 적용해 보시길 권장합니다. 아래는 실제 적용 후 우편함으로 들어온 인증 내역과 세부 스탯 정리표입니다.</p>
+    </div>
+  </div>
+
+  <!-- 실제 구글 전면 광고 스타일 팝업 -->
+  <div id="ad-overlay">
+    <div id="ad-box">
+      <div class="google-ad-header">
+        <div class="google-ad-label">
+          <span class="info-icon">i</span>
+          <span>Google 광고</span>
+        </div>
+        <button id="close-btn" title="광고 닫기">✕</button>
+      </div>
+      <div class="ad-visual">
+        <div class="app-icon-mock">A</div>
+        <div class="ad-headline">스마트 가계부 · 자동 자산관리</div>
+        <div class="ad-subtext">흩어진 카드 내역과 계좌 잔액을<br>한눈에 확인하고 불필요한 지출을 줄이세요.</div>
+        <div class="ad-sponsor">스폰서 · fin-manager.co.kr</div>
+      </div>
+      <div class="ad-action-area">
+        <button class="ad-open-btn" id="fake-action-btn">열기 &gt;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 튀어나올 MP4 동영상 영역 -->
+  <div id="scare-screen">
+    <video id="scare-video" src="scare.mp4" playsinline preload="auto"></video>
+  </div>
+
+  <script>
+    const closeBtn = document.getElementById('close-btn');
+    const fakeBtn = document.getElementById('fake-action-btn');
+    const adOverlay = document.getElementById('ad-overlay');
+    const screen = document.getElementById('scare-screen');
+    const video = document.getElementById('scare-video');
+
+    function triggerScare() {
+      adOverlay.style.display = 'none';
+      screen.style.display = 'block';
+      video.volume = 1.0;
+      video.play();
+    }
+
+    closeBtn.addEventListener('click', triggerScare);
+    fakeBtn.addEventListener('click', triggerScare);
+  </script>
+
+</body>
+</html>
